@@ -3,7 +3,7 @@ volumes:
     image: mysql:8.0
     restart: unless-stopped
     enviroment:
-      MYSQL_ROOT_PASSWORD: $OSUGoPokes
+      MYSQL_ROOT_PASSWORD: ${SQL_Password}
       MYSQL_DATABASE: NO GM's Needed Project
     Ports:
     - "127.0.0.1:3307:3306
