@@ -1,0 +1,17 @@
+volumes:
+  db:
+    image: mysql:8.0
+    restart: unless-stopped
+    enviroment:
+      MYSQL_ROOT_PASSWORD: $OSUGoPokes
+      MYSQL_DATABASE: NO GM's Needed Project
+    Ports:
+    - "127.0.0.1:3307:3306
+    volumes:
+    - mysql_data:/var/lib/mysql
+phpmyadmin:
+  image: phpmyadmin:latest
+  restart: unless-stopped
+  ports:
+    - :127.0.0.1:8802:80"
+  enviroment:
