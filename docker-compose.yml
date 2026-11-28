@@ -1,17 +1,36 @@
-volumes:
+services:
   db:
     image: mysql:8.0
     restart: unless-stopped
-    enviroment:
+    environment:
       MYSQL_ROOT_PASSWORD: ${SQL_Password}
-      MYSQL_DATABASE: NO GM's Needed Project
-    Ports:
-    - "127.0.0.1:3307:3306
+      MYSQL_DATABASE: "No GM's Needed Project"
+    ports:
+      - "127.0.0.1:3307:3306"
     volumes:
-    - mysql_data:/var/lib/mysql
-phpmyadmin:
-  image: phpmyadmin:latest
-  restart: unless-stopped
-  ports:
-    - :127.0.0.1:8802:80"
-  enviroment:
+      - mysql_data:/var/lib/mysql
+
+  phpmyadmin:
+    image: phpmyadmin:latest
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8802:80"
+    environment:
+      PMA_HOST: db
+    depends_on:
+      - db
+      
+  streamlit:
+    image: ghcr.io/disys-lab/streamlit-base:latest
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8501:8501"
+    volumes:
+      - ./streamlit:/usr/src/app/app
+    command: >
+      streamlit run app/app.py
+      --server.port 8501
+      --server.address 0.0.0.0
+
+volumes:
+  mysql_data:
