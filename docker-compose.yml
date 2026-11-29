@@ -3,7 +3,7 @@ services:
     image: mysql:8.0
     restart: unless-stopped
     environment:
-      MYSQL_ROOT_PASSWORD: ${SQL_Password}
+      MYSQL_ROOT_PASSWORD: ${SQL_Password:-class_demo_only_4723}
       MYSQL_DATABASE: "No GM's Needed Project"
     ports:
       - "127.0.0.1:3307:3306"
@@ -32,7 +32,7 @@ services:
       DB_HOST: db
       DB_PORT: 3306
       DB_USER: root
-      DB_PASSWORD: ${SQL_Password}
+      DB_PASSWORD: ${SQL_Password:-class_demo_only_4723}
       DB_NAME: "No GM's Needed Project"
     depends_on:
       - db
