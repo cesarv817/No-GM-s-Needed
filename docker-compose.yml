@@ -6,9 +6,10 @@ services:
       MYSQL_ROOT_PASSWORD: ${SQL_Password}
       MYSQL_DATABASE: "No GM's Needed Project"
     ports:
-      - "127.0.0.1:3308:3306"
+      - "127.0.0.1:3307:3306"
     volumes:
       - mysql_data:/var/lib/mysql
+      - "./sql/No_GM_s_Needed_Project (Use this).sql:/docker-entrypoint-initdb.d/01_data.sql:ro"
 
   phpmyadmin:
     image: phpmyadmin:latest
@@ -19,24 +20,26 @@ services:
       PMA_HOST: db
     depends_on:
       - db
-      
+
   streamlit:
     image: ghcr.io/disys-lab/streamlit-base:latest
     restart: unless-stopped
-    environment:
-      DB_HOST: db
-      DB_PORT: "3306"
-      DB_USER: root
-      DB_PASSWORD: ${SQL_Password}
-      DB_NAME: "No GM's Needed Project"
     ports:
       - "127.0.0.1:8501:8501"
     volumes:
       - ./streamlit:/usr/src/app/app
+    environment:
+      DB_HOST: db
+      DB_PORT: 3306
+      DB_USER: root
+      DB_PASSWORD: ${SQL_Password}
+      DB_NAME: "No GM's Needed Project"
+    depends_on:
+      - db
+    
     command: >
-      streamlit run app/app.py
-      --server.port 8501
-      --server.address 0.0.0.0
+      sh -c "pip install --quiet pymysql cryptography plotly &&
+             streamlit run app/app.py --server.port 8501 --server.address 0.0.0.0"
 
 volumes:
   mysql_data:
